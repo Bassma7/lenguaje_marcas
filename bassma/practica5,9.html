@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Botón y contenedor del texto emergente -->
+<button id="btn-info">Más información</button>
+
+<div id="info-popover" class="popover-custom">
+  <p>¡Hola! Me apasiona el desarrollo web moderno, la accesibilidad y la creación de experiencias interactivas optimizadas.</p>
+</div>
+<!-- Encabezado de la página -->
+  <header>
+    <h1>Alex Gómez</h1>
+    <p>Desarrollador Web / Estudiante de Informática</p>
+
+    <!-- 3. Buscador dentro de la etiqueta <search> -->
+    <search>
+      <form action="#" method="get">
+        <input type="search" name="q" placeholder="Buscar en la web...">
+        <button type="submit">Buscar</button>
+      </form>
+    </search>
+  </header>
+
+  <!-- Menú de navegación semántico -->
+  <nav>
+    <ul>
+      <li><a href="#perfil">Perfil</a></li>
+      <li><a href="#estudios">Estudios</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#curiosidades">Curiosidades</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main>
+
+    <!-- Sección de Perfil / Datos Generales -->
+    <section id="perfil">
+      <h2>Sobre mí</h2>
+      <p><strong>Edad:</strong> 22 años</p>
+      
+      <!-- Imagen con figure y figcaption -->
+      <figure>
+        <img src="foto-perfil.jpg" alt="Fotografía de Alex Gómez" width="200">
+        <figcaption>Foto de presentación de Alex Gómez.</figcaption>
+      </figure>
+
+      <!-- 2. Botón "Más información" usando el atributo popover -->
+      <button popovertarget="info-popover">Más información</button>
+      
+      <div id="info-popover" popover>
+        <p>¡Hola! Me apasiona el desarrollo web moderno, la accesibilidad y la creación de experiencias interactivas optimizadas.</p>
+      </div>
+
+      <h3>Hobbies</h3>
+      <ul>
+        <li>Programación de videojuegos</li>
+        <li>Fotografía urbana</li>
+        <li>Lectura de ciencia ficción</li>
+      </ul>
+    </section>
+
+    <!-- Sección de Estudios con etiquetas <time> -->
+    <section id="estudios">
+      <h2>Estudios</h2>
+      <article>
+        <h3>Grado Superior en Desarrollo de Aplicaciones Web</h3>
+        <p>Centro de Formación Técnica | <time datetime="2023">2023</time> - <time datetime="2025">2025</time></p>
+      </article>
+      <article>
+        <h3>Bachillerato Tecnológico</h3>
+        <p>IES San José | <time datetime="2021">2021</time> - <time datetime="2023">2023</time></p>
+      </article>
+    </section>
+
+    <!-- Sección de Experiencia Laboral con etiquetas <time> -->
+    <section id="experiencia">
+      <h2>Experiencia Laboral</h2>
+      <article>
+        <h3>Desarrollador Front-End Junior (Prácticas)</h3>
+        <p>Tech Solutions | <time datetime="2025-03">Marzo 2025</time> - <time datetime="2025-06">Junio 2025</time></p>
+        <p>Mantenimiento de páginas web y optimización de interfaces de usuario.</p>
+      </article>
+    </section>
+
+    <!-- Apartado desplegable de curiosidades con <details> y <summary> -->
+    <section id="curiosidades">
+      <h2>Curiosidades sobre mí</h2>
+      <details>
+        <summary>Haz clic aquí para ver datos curiosos</summary>
+        <ul>
+          <li>Aprendí a programar a los 15 años haciendo mods para juegos.</li>
+          <li>Tengo una colección de más de 30 teclados mecánicos.</li>
+          <li>He participado en tres hackathons internacionales.</li>
+        </ul>
+      </details>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer id="contacto">
+    <p>Contacto: <a href="mailto:alex.gomez@example.com">alex.gomez@example.com</a></p>
+    
+    <!-- 1. Botón "Contactar" que abre una ventana modal con <dialog> y showModal() -->
+    <button onclick="document.getElementById('modal-contacto').showModal()">Contactar</button>
+
+    <dialog id="modal-contacto">
+      <h3>Envíame un mensaje</h3>
+      <form method="dialog">
+        <label>Tu correo: <input type="email" required></label><br><br>
+        <label>Mensaje:<br><textarea rows="4" required></textarea></label><br><br>
+        
+        <div style="display: flex; gap: 10px;">
+          <button type="submit">Enviar</button>
+          <button type="submit" >Cerrar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <p>&copy; <time datetime="2026">2026</time> Alex Gómez. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>

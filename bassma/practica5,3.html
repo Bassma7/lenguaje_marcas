@@ -6,13 +6,37 @@
     <title>Document</title>
 </head>
 <body>
-    <fieldset>
-        <legend>Datos personales</legend>
+    <header>
+    <h1>Formulario de registro</h1>
+    </header>
+    <main>
+    <form action="" method="get">
         <label for="nombre"> Nombre:</label>
         <input type="text" id="nombre" required autofocus/><br><br>
         <label for="correo">Correo electrónico:</label>
-        <input type="email" id="correo electronico"/>
-            
-    </fieldset>
+        <input type="email" id="correo electronico"/><br><br>
+        <label for="url">URL</label>
+        <input type="url" id="url" placeholder="Escribe la URL"><br><br>
+        <label for="fecha">Fecha:</label>
+        <input type="date" id="fecha" ><br><br>
+        <label for="Hora">Hora:</label>
+        <input type="time" id="Hora" ><br><br>
+        <label for="fecha y hora">Fecha y Hora:</label>
+        <input type="datetime-local" id="fecha y hora"><br><br>
+        <label for="mes">Mes:</label>
+        <input type="month" id="mes"><br><br>
+        <label for="semana">semana:</label>
+        <input type="Week" id="semana"><br><br>
+        <label for="numero">Número:</label>
+        <input type="number" id="numero" min="-10" max="10"><br><br>
+        <label for="Teléfono">Telefónica</label>
+        <input type="tel" id="Telefónica"><br><br>
+        <label type="termino de busqueda">Término de búsquedalabel</label>
+        <input type="search" id="termino de busqueda"><br><br>
+        <label for="color favorito">Color favorito</label>
+        <input type="color" id="color favorito"><br><br>
+        <button  type="submit">Enviar</button>
+    </form>
+    </main>
 </body>
 </html>
