@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .contenedor {
+            display: flex;
+            flex-direction: column;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background-color: #ff6347;
+            text-align: center;
+            font-weight: bold;
+            padding: 14px;
+        }
+
+        .cuerpo {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .aside-1 {
+            background-color: #ffd700;
+            width: 110px;
+            flex-shrink: 0;
+            padding: 14px 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .contenido {
+            background-color: #00bfff;
+            flex: 1;
+            padding: 20px;
+            font-weight: bold;
+            line-height: 1.35;
+        }
+
+        .aside-2 {
+            background-color: #ff69b4;
+            width: 110px;
+            flex-shrink: 0;
+            padding: 14px 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .footer {
+            background-color: #90ee90;
+            text-align: center;
+            font-weight: bold;
+            padding: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+    <header class="header">Header</header>
+    <div class="cuerpo">
+      <aside class="aside-1">Aside 1</aside>
+      <main class="contenido">
+        Texto principal de ejemplo dentro del bloque central para ocupar el espacio disponible entre ambas barras laterales.
+      </main>
+      <aside class="aside-2">Aside 2</aside>
+    </div>
+    <footer class="footer">Footer</footer>
+  </div>
+</body>
+</html>

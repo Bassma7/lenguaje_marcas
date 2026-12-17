@@ -1,0 +1,88 @@
+1-
+SELECT Nombre
+FROM Productos
+WHERE Precio > (
+    SELECT Precio
+    FROM Productos
+    WHERE Nombre = 'Silla de Oficina'
+);
+
+
+2-SELECT Nombre, Ciudad
+FROM Clientes
+WHERE ID_Cliente NOT IN (
+    SELECT DISTINCT ID_Cliente
+    FROM Pedidos
+    WHERE ID_Cliente IS NOT NULL
+);
+
+3-SELECT c.Nombre, COUNT(p.ID_Pedido) AS Total_Pedidos
+FROM Clientes c
+LEFT JOIN Pedidos p ON c.ID_Cliente = p.ID_Cliente
+GROUP BY c.ID_Cliente, c.Nombre;
+
+4-SELECT pr.Nombre
+FROM Productos pr
+JOIN Pedidos pe ON pr.ID_Producto = pe.ID_Producto
+WHERE pe.Fecha_Pedido >= '2023-01-01' AND pe.Fecha_Pedido < '2024-01-01'
+GROUP BY pr.ID_Producto, pr.Nombre
+HAVING SUM(pe.Unidades) = (
+    SELECT MAX(Total_Unidades)
+    FROM (
+        SELECT SUM(Unidades) AS Total_Unidades
+        FROM Pedidos
+        WHERE Fecha_Pedido >= '2023-01-01' AND Fecha_Pedido < '2024-01-01'
+        GROUP BY ID_Producto
+    ) AS Ventas_2023
+);
+
+5-SELECT DISTINCT c.Ciudad
+FROM Clientes c
+JOIN Pedidos p ON c.ID_Cliente = p.ID_Cliente
+JOIN Productos pr ON p.ID_Producto = pr.ID_Producto
+WHERE pr.Categoria = 'Tecnología';
+
+6-SELECT c.Pais, SUM(p.Unidades * pr.Precio) AS Gasto_Total
+FROM Clientes c
+JOIN Pedidos p ON c.ID_Cliente = p.ID_Cliente
+JOIN Productos pr ON p.ID_Producto = pr.ID_Producto
+GROUP BY c.Pais;
+
+7-SELECT c.Nombre
+FROM Clientes c
+JOIN Pedidos p ON c.ID_Cliente = p.ID_Cliente
+GROUP BY c.ID_Cliente, c.Nombre
+HAVING COUNT(DISTINCT p.ID_Producto) > 1;
+
+8- SELECT Nombre
+FROM Productos
+WHERE Precio > ANY (
+    SELECT Precio
+    FROM Productos
+    WHERE Categoria = 'Tecnología'
+);
+
+SELECT Nombre
+FROM Productos
+WHERE Precio > ALL (
+    SELECT Precio
+    FROM Productos
+    WHERE Categoria = 'Tecnología'
+);
+
+9-SELECT ID_Pedido, Fecha_Pedido
+FROM Pedidos
+WHERE Fecha_Pedido > (
+    SELECT MAX(p.Fecha_Pedido)
+    FROM Pedidos p
+    JOIN Clientes c ON p.ID_Cliente = c.ID_Cliente
+    WHERE c.Pais = 'Francia'
+);
+
+10-SELECT Categoria
+FROM Productos
+GROUP BY Categoria
+HAVING AVG(Precio) > (
+    SELECT AVG(Precio)
+    FROM Productos
+);

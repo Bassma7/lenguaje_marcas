@@ -1,0 +1,12 @@
+CREAT DATABASE IF NOT EXIST practica_vistas ;
+USE practica_vistas;
+
+
+
+
+
+
+CREATE VIEW vista_libros_recientes
+SELECT id_libro,titulo,anio_publicacion,precio
+FROM Libros
+WHERE anio_publicacion>=2020;

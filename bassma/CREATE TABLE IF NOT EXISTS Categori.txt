@@ -1,0 +1,99 @@
+CREATE TABLE IF NOT EXISTS Categorias (
+ID_categoria INT PRIMARY KEY AUTO_INCREMENT,
+Nombre_categoria VARCHAR(80) NOT NULL UNIQUE,
+Descripción VARCHAR(200) NULL
+);
+
+
+CREATE TABLE Productos(
+ID_producto INT PRIMARY KEY AUTO_INCREMENT,
+codigo_producto CHAR(8) NOT NULL UNIQUE,
+Nombre_producto VARCHAR(150) NOT NULL,
+precio DECIMAL(10.2) NOT NULL CHECK(precio>=0),
+stock INT NOT NULL CHECK(stock>=0),
+fecha_alta DATE NOT NULL,
+ID_categoria INT NOT NULL,
+
+ CONSTRAINT fk_Productos_Categoria
+        FOREIGN KEY (id_categoria) REFERENCES Categorias (id_categoria)
+        ON DELETE RESTRICT
+);
+
+
+
+
+
+
+
+RENAME TABLE Clientes TO Compradores;
+
+ALTER TABLE Compradores
+ADD COLUMN direccion_envio VARCHAR(200);
+
+ALTER TABLE Pedidos
+MODIFY COLUMN descripcion VARCHAR(250) NOT NULL;
+
+ALTER TABLE Pedidos
+RENAME COLUMN fecha TO fecha_pedido;
+
+ALTER TABLE Compradores
+DROP COLUMN telefono;
+
+ALTER TABLE Pedidos
+ADD CONSTRAINT chk_importe_no_negativo CHECK (importe >= 0);
+
+-- 1. Eliminar la restricción de clave ajena existente (usa el nombre real de tu FK)
+ALTER TABLE Pedidos
+DROP FOREIGN KEY fk_Pedidos_Clientes;
+
+-- 2. Asegurar que la columna de clave ajena en Pedidos permita NULL
+ALTER TABLE Pedidos
+MODIFY COLUMN id_cliente INT NULL;
+
+-- 3. Volver a crear la clave ajena con ON DELETE SET NULL
+ALTER TABLE Pedidos
+ADD CONSTRAINT fk_Pedidos_Clientes
+    FOREIGN KEY (id_cliente) REFERENCES Compradores (id_cliente)
+    ON DELETE SET NULL;
+
+
+ALTER TABLE Pedidos
+COMMENT = 'Almacena los pedidos realizados por los compradores';	
+
+
+
+1-CREATE USER 'laura'@'localhost'
+IDENTIFIED BY ' Laura_2026!';
+
+2-CREATE USER 'marcos'@'localhost'
+IDENTIFIED BY ' Marcos_2026!';
+
+3-CREATE ROLE IF NOT EXISTS rol_profesor;
+
+4-GRANT SELECT, INSERT, UPDATE ON academia.* TO rol_profesor;
+
+
+
+
+
+
+
+-- 4. Conceder SELECT, INSERT y UPDATE sobre toda la BD academia al rol
+GRANT SELECT, INSERT, UPDATE ON academia.* TO rol_profesor;
+
+-- 5. Asignar rol_profesor a 'laura'@'localhost'
+GRANT rol_profesor TO 'laura'@'localhost';
+
+-- 6. Hacer que rol_profesor sea el rol activo por defecto de Laura
+SET DEFAULT ROLE rol_profesor FOR 'laura'@'localhost';
+
+-- 7. Conceder directamente únicamente SELECT sobre academia a 'marcos'@'localhost'
+GRANT SELECT ON academia.* TO 'marcos'@'localhost';
+
+-- 8. Retirar al rol rol_profesor el privilegio UPDATE sobre academia
+REVOKE UPDATE ON academia.* FROM rol_profesor;
+
+-- 9. Consultar los privilegios del rol y de los dos usuarios
+SHOW GRANTS FOR rol_profesor;
+SHOW GRANTS FOR 'laura'@'localhost';
+SHOW GRANTS FOR 'marcos'@'localhost';

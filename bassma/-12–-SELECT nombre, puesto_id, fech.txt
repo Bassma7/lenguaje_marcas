@@ -1,0 +1,5 @@
+-12–->SELECT nombre, puesto_id, fecha_contratacion  
+FROM Empleados
+WHERE departamento_id = 60 OR departamento_id = 70 AND fecha_contratacion>'2020-01-01' AND NOT apellido ='García';
+
+

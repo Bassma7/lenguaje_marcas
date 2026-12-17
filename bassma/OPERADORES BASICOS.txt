@@ -1,0 +1,4 @@
+OPERADORES BASICOS:
+1- σ edad>20 (estudiantes)
+2- π nombre_carrera, facultad (carrera)
+3- ρ 

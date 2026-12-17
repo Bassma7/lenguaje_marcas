@@ -1,0 +1,14 @@
+SELECT nombre, apellido, nombre_depto FROM Empleados INNER JOIN Departamentos ON empleados.id_depto = Departamentos.id_depto;
+
+SELECT nombre, apellido, nombre_depto FROM Empleados LEFT JOIN Departamentos ON empleados.id_depto = Departamentos.id_depto;
+ 
+SELECT nombre_depto, nombre, apellido FROM Empleados RIGHT JOIN Departamentos ON empleados.id_depto = Departamentos.id_depto;
+
+SELECT nombre, apellido, nombre_depto
+FROM Departamentos
+RIGHT JOIN Empleados ON Departamentos.id_depto = empleados.id_depto
+UNION
+SELECT nombre, apellido, nombre_depto
+FROM Departamentos
+LEFT JOIN Empleados ON Departamentos.id_depto = empleados.id_depto;
+

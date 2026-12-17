@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        ul {
+            display: flex;
+            justify-content: center; 
+            align-items: center;     
+            gap: 20px;               
+            list-style: none;
+            width: 100%;
+            background-color: rgba(123, 198, 199, 0.8);
+        }
+
+        li{
+            flex: 1;
+            border-right: 2px solid #ffffff;
+            align-items: center;
+        }
+
+        li:last-child{
+            border-right: none;
+        }
+
+        a{
+            display: block;
+            padding: 14px 10px;
+            text-align: center;
+            text-decoration: none;
+            color: #111111;
+        }
+
+        a:hover{
+            background-color:rgba(123, 198, 199, 1) ;
+        }
+
+    </style>
+</head>
+<body>
+    <ul>
+        <li class="a" href=""> Home</li>
+        <li class="a" href="">Servicios</li>
+        <li class="a" href="">Opciones</li>
+        <li class="a" href="">Planes</li>
+        <li class="a" href="">Contacto</li>
+    </ul>
+</body>
+</html>

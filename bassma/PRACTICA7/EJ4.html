@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planetas del Sistema Solar</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 2px solid red;
+        }
+        th, td {
+            border: 1px solid red;
+            text-align: center;
+            padding: 15px;
+        }
+        td {
+            font-weight: bold;
+            color: purple;
+            font-size: 20px;
+        }
+        th {
+            font-weight: bold;
+            font-style: italic;
+            color: orange;
+            text-decoration: underline;
+            font-size: 30px;
+        }
+        th:nth-child(1), td:nth-child(1),
+        th:nth-child(3), td:nth-child(3) {
+            background-color: cyan;
+        }
+        th:nth-child(2), td:nth-child(2),
+        th:nth-child(4), td:nth-child(4) {
+            background-color: yellow;
+        }
+        td:nth-child(1):hover {
+            background-color: black;
+            padding: 30px;
+        }
+        td:nth-child(3) {
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+        td:nth-child(3):active {
+            background-color: brown;
+            transform: rotate(360deg);
+        }
+        ul {
+            margin: 0;
+            padding-left: 20px;
+            display: inline-block;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Distancia al Sol</th>
+            <th>Masa</th>
+            <th>Satélites</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Mercurio</td>
+            <td>57.9 millones de km</td>
+            <td>3.30 × 10²³ kg</td>
+            <td><ul><li>Ninguno</li></ul></td>
+        </tr>
+        <tr>
+            <td>Venus</td>
+            <td>108.2 millones de km</td>
+            <td>4.87 × 10²⁴ kg</td>
+            <td><ul><li>Ninguno</li></ul></td>
+        </tr>
+        <tr>
+            <td>Tierra</td>
+            <td>149.6 millones de km</td>
+            <td>5.97 × 10²⁴ kg</td>
+            <td><ul><li>Luna</li></ul></td>
+        </tr>
+        <tr>
+            <td>Marte</td>
+            <td>227.9 millones de km</td>
+            <td>6.42 × 10²³ kg</td>
+            <td><ul><li>Fobos</li><li>Deimos</li></ul></td>
+        </tr>
+        <tr>
+            <td>Júpiter</td>
+            <td>778.5 millones de km</td>
+            <td>1.89 × 10²⁷ kg</td>
+            <td><ul><li>Ío</li><li>Europa</li><li>Ganimedes</li></ul></td>
+        </tr>
+    </tbody>
+</table>
+</body>
+</html>

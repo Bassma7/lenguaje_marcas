@@ -1,0 +1,68 @@
+SELECT nombre, apellido, salario FROM EMPLEADOS WHERE salario>2500 ORDER BY salario DESC;
+
+SELECT DISTINCT DATE_FORMAT(fecha_alta, '%Y/%m') AS periodo
+FROM EMPLEADOS
+ORDER BY periodo DESC;
+DESCRIBE empleados;
+SELECT LOWER(CONCAT(LEFT(apellido, 3), '.', nombre_completo, '@intranet.es')) AS usuario_generado
+FROM empleados;
+
+
+SELECT nombre, COALESCE(comision, 0) * 2 AS comision_doble
+FROM EMPLEADOS;
+
+
+SELECT nombre, 
+CASE 
+WHEN MONTH(fecha_alta) BETWEEN 1 AND 4 THEN 'Inicio de año'
+WHEN MONTH(fecha_alta) BETWEEN 5 AND 8 THEN 'Mitad de año'
+ELSE 'Final de año'
+END AS periodo_alta
+FROM EMPLEADOS; 
+
+SELECT nombre,
+       CASE 
+           WHEN MONTH(fecha_alta) BETWEEN 1 AND 4 THEN 'Inicio de año'
+           WHEN MONTH(fecha_alta) BETWEEN 5 AND 8 THEN 'Mitad de año'
+           ELSE 'Final de año'
+       END AS periodo_alta
+FROM empleados;
+
+SELECT 
+    CONCAT(nombre, ' ', UPPER(apellido)) AS empleado,
+    DATE_FORMAT(fecha_alta, '%Y/%m/%d') AS fecha_incorporacion,
+    salario * 6 AS salario_semestral
+FROM empleados
+WHERE fecha_alta < '2022-01-01' 
+  AND salario >= 2200
+ORDER BY fecha_alta ASC;
+
+
+SELECT
+CONCAT(UPPER(apellido),'-', nombre) AS EMPLEADO, puesto, CASE
+WHEN comisión IS NULL THEN 'Sin comisión'
+ELSE 'Con comisión'
+END AS situacion_comision,
+CONCAT(CAST(CAST(salario AS CHAR), 'euros'), AS salario_mostrado
+FROM EMPLEADOS
+WHERE puesto IN('Programador', 'Ventas')
+ORDER BY apellido ASC; 
+
+
+
+
+
+
+
+
+SELECT 
+    CONCAT(UPPER(apellido), ' - ', nombre) AS empleado,
+    puesto,
+    CASE 
+        WHEN comision IS NULL THEN 'Sin comisión'
+        ELSE 'Con comisión'
+    END AS situacion_comision,
+    CONCAT(CAST(salario AS CHAR), ' euros') AS salario_mostrado
+FROM empleados
+WHERE puesto IN ('Programador', 'Ventas')
+ORDER BY apellido ASC;

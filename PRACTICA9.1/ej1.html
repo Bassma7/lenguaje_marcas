@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        .banner {
+        position: relative;
+        width: 100%;
+        max-width: 900px;
+        height: 100px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+
+        background-image: url("bakbaner.png");
+        background-repeat: no-repeat;
+        background-size: 130% 100%;
+        background-position: 0% center;
+
+        animation: desplazarFondo 6s ease-in-out infinite alternate;
+        }
+
+        .banner-texto {
+        color: #ffffff;
+        font-family: Impact, "Arial Narrow Bold", sans-serif;
+        font-size: clamp(1.4rem, 3vw, 2.1rem);
+        font-weight: normal;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        margin-left: 16%;
+        animation: animarTexto 5s ease-in-out infinite;
+        }
+
+        @keyframes desplazarFondo {
+        0% {
+            background-position: 0% center;
+        }
+        100% {
+            background-position: 100% center;
+        }
+        }
+
+        @keyframes animarTexto {
+        0% {
+            transform: translateX(-150%);
+            opacity: 0;
+        }
+        25% {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        75% {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        100% {
+            transform: translateX(-150%);
+            opacity: 0;
+        }
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+    <p class="banner-texto">CURSOS DE DESARROLLO WEB</p>
+  </div>
+</body>
+</html>

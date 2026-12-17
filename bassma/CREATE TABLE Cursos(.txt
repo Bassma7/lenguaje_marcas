@@ -1,0 +1,11 @@
+CREATE TABLE Cursos(
+ID_numero INT,
+titulo VARCHAR(255),
+DESCRIPCION TEXT,
+fecha_publicacion DATE,
+momento DATETIME,
+precio DECIMAL(8,2),
+Num_maxAlumnos SMALLINT,
+indicador BOOLEAN,
+dificultad ENUM('Principiante', 'Intermedio', 'Avanzado')
+);

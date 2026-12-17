@@ -1,0 +1,27 @@
+1-- SELECT Nombre_Prod
+FROM Productos
+WHERE Precio>ALL ( SELECT Precio FROM Productos WHERE Nombre_Prod='Silla de Oficina');
+
+2-- SELECT Nombre, Ciudad 
+FROM Clientes c
+WHERE NOT EXISTS (SELECT 1 FROM Pedidos p WHERE c.ID_Cliente=p.ID_Cliente);
+
+3-- SELECT c.Nombre, COUNT(p.ID_Producto) AS TotaL_pedidos
+   FROM Clientes c
+   RIGHT JOIN Pedidos p ON p.ID_Cliente=c.ID_Cliente
+   GROUP BY c.Nombre;
+
+4-- SELECT r.Nombre_Prod, SUM(p.Unidades) AS MasUnidadesVendidas
+FROM Productos r
+RIGHT JOIN Pedidos p ON p.ID_Producto=r.ID_Producto
+WHERE YEAR(Fecha_Pedido)=2023
+GROUP BY r.Nombre_Prod
+ORDER BY p.Unidades Desc LIMIT 1;
+
+
+
+5-- SELECT DISTINCT Ciudad
+FROM Clientes 
+WHERE NOT EXISTS (SELECT 1 FROM Productos p WHERE Categoria ='Tenologia' AND c.ID_Cliente=p.ID_Cliente);
+
+

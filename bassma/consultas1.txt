@@ -1,0 +1,10 @@
+-8-->SELECT titulo, autor, anio_publicacion FROM Libros ORDER BY anio_publicacion LIMIT 3;
+
+
+-9-->SELECT titulo, numero_paginas FROM Libros WHERE genero = 'Ciencia Ficción' ORDER BY numero_paginas;
+
+-10-->SELECT DISTINCT autor FROM Libros;
+
+-11-->SELECT DISTINCT genero FROM Libros ORDER BY genero;
+
+-12-->SELECT titulo, autor , numero_paginas FROM Libros WHERE genero ='Realismo Mágico' AND numero_paginas<400 ORDER BY titulo;

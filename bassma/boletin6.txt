@@ -1,0 +1,82 @@
+1- SELECT Nombre_Prod, Precio
+FROM Productos
+WHERE Precio = (
+    SELECT Precio
+    FROM Productos
+    WHERE Nombre_Prod = 'Ratón Óptico'
+);
+
+
+
+2- SELECT Nombre
+FROM Clientes
+WHERE ID_Cliente IN (
+    SELECT ID_Cliente
+    FROM Pedidos
+);
+
+3- SELECT Nombre_Prod, Categoria
+FROM Productos
+WHERE ID_Producto NOT IN (
+    SELECT ID_Producto
+    FROM Pedidos
+    WHERE ID_Producto IS NOT NULL
+);
+
+4- SELECT 
+    Nombre_Prod, 
+    Precio, 
+    Precio - (SELECT AVG(Precio) FROM Productos) AS Diferencia_Media
+FROM Productos;
+
+5- SELECT c.Nombre
+FROM Clientes c
+WHERE c.Pais = 'Francia'
+  AND EXISTS (
+      SELECT 1
+      FROM Pedidos p
+      WHERE p.ID_Cliente = c.ID_Cliente
+  );
+
+
+6- SELECT Nombre_Prod, Categoria, Precio
+FROM Productos
+WHERE ID_Producto NOT IN (
+    SELECT ID_Producto
+    FROM Pedidos
+    WHERE Fecha_Pedido >= '2024-01-01' 
+      AND Fecha_Pedido < '2025-01-01'
+      AND ID_Producto IS NOT NULL
+);
+
+SELECT pr.Nombre_Prod, pr.Categoria, pr.Precio
+FROM Productos pr
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Pedidos pe
+    WHERE pe.ID_Producto = pr.ID_Producto
+      AND pe.Fecha_Pedido >= '2024-01-01'
+      AND pe.Fecha_Pedido < '2025-01-01'
+);
+
+7-SELECT AVG(Total_Unidades) AS Promedio_Ventas_Producto
+FROM (
+    SELECT ID_Producto, SUM(Unidades) AS Total_Unidades
+    FROM Pedidos
+    GROUP BY ID_Producto
+) AS Ventas_Por_Producto;
+
+8-SELECT c.Nombre, SUM(pe.Unidades * pr.Precio) AS Gasto_Total
+FROM Clientes c
+JOIN Pedidos pe ON c.ID_Cliente = pe.ID_Cliente
+JOIN Productos pr ON pe.ID_Producto = pr.ID_Producto
+GROUP BY c.ID_Cliente, c.Nombre
+HAVING SUM(pe.Unidades * pr.Precio) > (
+    SELECT AVG(Gasto_Cliente)
+    FROM (
+        SELECT pe2.ID_Cliente, SUM(pe2.Unidades * pr2.Precio) AS Gasto_Cliente
+        FROM Pedidos pe2
+        JOIN Productos pr2 ON pe2.ID_Producto = pr2.ID_Producto
+        GROUP BY pe2.ID_Cliente
+    ) AS Gastos_Clientes
+);

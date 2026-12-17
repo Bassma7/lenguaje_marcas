@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: white;
+            padding: 30px;
+        }
+
+        .grid-banderas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+
+        }
+
+        .bandera {
+            width: 300px;
+            height: 200px;
+            border: 1px solid black;
+            position: relative;
+            background-color: white;
+            box-sizing: border-box;
+        }
+
+        .nombre {
+            position: absolute;
+            top: 4px;
+            left: 6px;
+            font-size: 14px;
+            
+        }
+
+        .colombia {
+            background: linear-gradient(
+                to bottom,
+                yellow 0%, yellow 30%,
+                blue 30%, blue 65%,
+                red 65%, red 100%
+            );
+        }
+
+        .francia {
+            background: linear-gradient(
+                to right,
+                red 0%, red 33.33%,
+                white 33.33%, white 66.66%,
+                blue 66.66%, blue 100%
+            );
+        }
+
+        .italia {
+            background: linear-gradient(
+                to right,
+                green 0%, green 33.33%,
+                white 33.33%, white 66.66%,
+                red 66.66%, red 100%
+            );
+        }
+
+        .alemania {
+            background: linear-gradient(
+                to bottom,
+                black 0%, black 33.33%,
+                red 33.33%, red 66.66%,
+                yellow 66.66%, yellow 100%
+            );
+        }
+
+        .japon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .japon::before {
+            content: "";
+            width: 80px;
+            height: 80px;
+            background-color: red;
+            border-radius: 50%;
+        }
+
+        .polonia {
+            background: linear-gradient(
+                to bottom,
+                white 0%, white 50%,
+                red 50%, red 100%
+            );
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-banderas">
+        <div class="bandera colombia">
+            <span class="nombre">colombia</span>
+        </div>
+        <div class="bandera francia">
+            <span class="nombre">francia</span>
+        </div>
+        <div class="bandera italia">
+            <span class="nombre">italia</span>
+        </div>
+        <div class="bandera alemania">
+            <span class="nombre">alemania</span>
+        </div>
+        <div class="bandera japon">
+            <span class="nombre">japón</span>
+        </div>
+        <div class="bandera polonia">
+            <span class="nombre">polonia</span>
+        </div>
+    </div>
+
+</body>
+</html>

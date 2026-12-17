@@ -1,0 +1,25 @@
+1-- SELECT v.fecha_venta, v.cantidad_vendida, p.nombre_producto, c.nombre_categoria
+FROM Ventas v
+INNER JOIN Productos p ON v.id_producto = p.id_producto
+INNER JOIN Categorias c ON p.id_categoria = c.id_categoria;
+
+
+2-- SELECT p.nombre_producto, c.nombre_categoria, v.fecha_venta
+FROM Productos p
+LEFT JOIN Categorias c ON p.id_categoria = c.id_categoria
+LEFT JOIN Ventas v ON p.id_producto = v.id_producto;
+
+3-- SELECT p.nombre_producto, v.cantidad_vendida
+FROM Categorias c
+LEFT JOIN Productos p ON c.id_categoria = p.id_categoria
+LEFT JOIN Ventas v ON p.id_producto = v.id_producto;
+
+4-- SELECT v.fecha_venta, v.cantidad_vendida, p.nombre_producto, c.nombre_categoria
+FROM Ventas v
+LEFT JOIN Productos p ON v.id_producto = p.id_producto
+LEFT JOIN Categorias c ON p.id_categoria = c.id_categoria;
+
+5-SELECT DISTINCT c.nombre_categoria 
+FROM Categorias c
+JOIN productos p ON c.id_Categoria = p.id_Categoria
+JOIN Ventas v ON p.id_producto=v.id_producto;

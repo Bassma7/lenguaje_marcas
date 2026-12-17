@@ -1,0 +1,86 @@
+1- SELECT CONCAT(UPPER(apellido1),',',nombre) AS pacientes,
+fecha_nacimiento
+FROM pacientes
+WHERE fecha_nacimiento<'2000-01-01'
+ORDER BY fecha_nacimiento DESC;
+
+2-SELECT t.nombre, t.coste, m.nombre , m.apellido1
+FROM tratamientos t
+INNER JOIN medicos m ON t.id=m.id;
+
+
+3-SELECT e.nombre , m.apellido1
+FROM especialidades e
+RIGHT JOIN medicos m ON e.id=m.id;
+
+4-SELECT t.nombre, AVG(i.valoracion) AS Valoracion_Media
+FROM tratamientos t
+INNER JOIN ingresos i ON t.id=i.id_tratamiento
+WHERE i.tipo_ingreso='Ordinario'
+GROUP BY id
+ORDER BY Valoracion_Media DESC;
+
+5-SELECT
+    nombre AS Nombre,
+    apellido1 AS Apellido1,
+    'Paciente' AS Colectivo
+FROM pacientes
+
+UNION ALL
+
+SELECT
+    nombre AS Nombre,
+    apellido1 AS Apellido1,
+    'Médico' AS Colectivo
+FROM medicos
+
+ORDER BY Apellido1 ASC, Nombre ASC;
+
+
+SELECT
+    p.nombre,
+    p.apellido1,
+    p.apellido2
+FROM pacientes p
+WHERE p.id IN (
+    SELECT t.id_medico_responsable 
+    FROM tratamientos t
+    WHERE nombre IN (
+        SELECT m.id
+        FROM medicos m
+        WHERE m.nombre = 'Roberto'
+          AND m.apellido1 = 'Sanz'
+    )
+    AND t.fecha_ingreso IS NOT NULL
+);
+
+
+
+7-EXPLAIN SELECT * FROM pacientes
+WHERE id = 3;
+
+EXPLAIN SELECT * FROM pacientes
+WHERE CAST(id AS CHAR) = '3';
+
+
+
+8-SELECT
+    m.nombre,
+    m.apellido1,
+    m.salario,
+    m.salario - (
+        SELECT AVG(salario)
+        FROM medicos 
+    ) AS Diferencia_Global
+FROM medicos m
+WHERE m.id_especialidad IS NOT NULL
+  AND m.salario < (
+      SELECT AVG(m_esp.salario)
+      FROM medicos m_esp
+      WHERE m_esp.id_especialidad = m.id_especialidad
+  );
+
+
+
+
+

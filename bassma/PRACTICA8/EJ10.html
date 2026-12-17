@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: beige;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .grid-tarjetas {
+            display: grid;
+            grid-template-columns: repeat(2, 340px);
+            gap: 30px;
+        }
+
+        .tarjeta {
+            position: relative;
+            width: 340px;
+            height: 220px;
+            overflow: hidden;
+            border: 4px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            background-color: black;
+        }
+
+        .tarjeta img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .capa-naranja {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(204, 110, 0, 0.85); 
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .contenido {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            color: white;
+        }
+
+        .contenido h3 {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 20px;
+            letter-spacing: 1px;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            transform: translateY(-40px);
+            opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        .contenido p {
+            font-size: 13px;
+            line-height: 1.4;
+            margin: 0 0 15px 0;
+            transform: translateY(40px);
+            opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        .btn-leer {
+            display: inline-block;
+            background-color: black;
+            color: white;
+            padding: 6px 14px;
+            font-size: 11px;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            opacity: 0;
+            transition: opacity 0.4s ease 0.1s; 
+        }
+
+        .tarjeta:hover img {
+            transform: scale(1.15); 
+        }
+
+        .tarjeta:hover .capa-naranja {
+            opacity: 1; 
+        }
+
+        .tarjeta:hover h3,
+        .tarjeta:hover p {
+            transform: translateY(0); 
+            opacity: 1;
+        }
+
+        .tarjeta:hover .btn-leer {
+            opacity: 1; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-tarjetas">
+        <div class="tarjeta">
+            <img src="img8/beny.jpg" alt="Beny Jr">
+            <div class="capa-naranja"></div>
+            <div class="contenido">
+                <h3>Beny Jr</h3>
+                <p>Uno de los máximos exponentes de la escena urbana actual con éxitos virales y constante evolución musical.</p>
+                <a href="#" class="btn-leer">Read More</a>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <img src="img8/Morad.jpg" alt="El Morad">
+            <div class="capa-naranja"></div>
+            <div class="contenido">
+                <h3>El Morad</h3>
+                <p>Historias de la calle y barras sinceras que han conquistado millones de reproducciones a nivel internacional.</p>
+                <a href="#" class="btn-leer">Read More</a>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <img src="img8/dellafuente.jpg" alt="Dellafuente">
+            <div class="capa-naranja"></div>
+            <div class="contenido">
+                <h3>Dellafuente</h3>
+                <p>Innovación constante fusionando los sonidos flamencos tradicionales con la música urbana y electrónica contemporánea.</p>
+                <a href="#" class="btn-leer">Read More</a>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <img src="img8/Clarent.jpg" alt="Clarent">
+            <div class="capa-naranja"></div>
+            <div class="contenido">
+                <h3>Clarent</h3>
+                <p>Nuevos talentos emergentes aportando frescura, ritmos dinámicos y un estilo muy personal al panorama musical.</p>
+                <a href="#" class="btn-leer">Read More</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
